@@ -114,6 +114,12 @@ async function handle(req, res) {
 
   const query = req.url.indexOf('?');
   const path = query === -1 ? req.url : req.url.slice(0, query);
+  if (path === '/' && req.method === 'GET') {
+    const message = ROLE === 'client' ? 'API A iniciada' : 'API B iniciada';
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    return send(res, 200, JSON.stringify({ message }));
+  }
   if (path === '/auditoria' && req.method === 'GET') {
     if (upstream) forward(req, res);
     else audit(req, res, query);
